@@ -1,32 +1,16 @@
 # U-Net vs YOLO-seg
 
-Учебный проект по семантической сегментации животных на датасете Oxford-IIIT Pet.
+Добро пожаловать! Это учебная работа по сегментации кошек и собак на датасете Oxford-IIIT Pet.
 
-Весь код и полный процесс находятся в одном файле:
+## Цель работы
 
-- `notebooks/pet_segmentation_comparison.ipynb`
+Сравнить классические и современные подходы к сегментации и определить, какая модель точнее выделяет животное на изображении.
 
-Notebook сравнивает четыре модели:
+## Сравниваемые модели
 
-- классическую U-Net, обученную с нуля;
-- residual U-Net, обученную с нуля;
-- предобученную YOLO11n-seg после fine-tuning;
-- предобученную YOLO26n-seg после fine-tuning.
+- **Classic U-Net (2015)** — базовая U-Net, обучаемая с нуля.
+- **ConvNeXt-Tiny U-Net (2025)** — U-Net с современным ImageNet-pretrained encoder.
+- **YOLO11n-seg (2024)** — предобученная модель instance segmentation.
+- **YOLO26n-seg (2026)** — новая end-to-end модель instance segmentation.
 
-Модели оцениваются по Dice и IoU. В notebook также выводятся исходные изображения, ground truth и предсказанные маски.
-
-## Google Colab
-
-1. Загрузите этот репозиторий на GitHub.
-2. Откройте `notebooks/pet_segmentation_comparison.ipynb` через Google Colab.
-3. Выберите `Runtime -> Change runtime type -> T4 GPU`.
-4. Для smoke-test установите `QUICK_MODE = True`, для итогового эксперимента оставьте `False`.
-5. Выполняйте ячейки сверху вниз.
-
-Все библиотеки устанавливаются в первой ячейке. Датасет, предобученные веса и результаты скачиваются или создаются внутри Colab и не хранятся в репозитории. Ноутбук также работает в локальном Jupyter: в этом случае папки `data`, `results` и `yolo_pets` создаются в текущей директории.
-
-## Источники
-
-- Oxford-IIIT Pet: https://www.robots.ox.ac.uk/~vgg/data/pets/
-- Torchvision dataset: https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.OxfordIIITPet.html
-- Ultralytics segmentation: https://docs.ultralytics.com/tasks/segment/
+Качество моделей сравнивается по метрикам **Dice** и **IoU**.
