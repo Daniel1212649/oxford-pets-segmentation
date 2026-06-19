@@ -32,3 +32,15 @@ Notebook сравнивает четыре модели:
 - Oxford-IIIT Pet: https://www.robots.ox.ac.uk/~vgg/data/pets/
 - Torchvision dataset: https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.OxfordIIITPet.html
 - Ultralytics segmentation: https://docs.ultralytics.com/tasks/segment/
+
+## Ошибка `metadata.widgets`
+
+Если Colab сохранил выполненную копию с ошибкой `the 'state' key is missing from
+'metadata.widgets'`, исправьте её без удаления графиков:
+
+```bash
+python3 repair_notebook_metadata.py path/to/executed_notebook.ipynb
+```
+
+Скрипт удаляет только widget-metadata и widget-view MIME. Текстовые outputs и
+Matplotlib PNG-графики остаются в notebook.
